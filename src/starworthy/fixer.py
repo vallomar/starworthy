@@ -242,7 +242,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: vallomar/starworthy@v1
+      - uses: vallomar/starworthy@v1.0.0
         with:
           min-score: 50
 """,

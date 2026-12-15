@@ -11,4 +11,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `--fix` scaffolds missing files with stack-aware CI (Python, Node, Go, Rust). It never overwrites anything.
 - Text, JSON and Markdown reports, plus a `--min-score` CI gate.
 - shields.io endpoint badge output.
-- Composite GitHub Action (`vallomar/starworthy@v1`).
+- Composite GitHub Action (`vallomar/starworthy@v1.0.0`).

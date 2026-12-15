@@ -121,7 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: vallomar/starworthy@v1
+      - uses: vallomar/starworthy@v1.0.0
         id: sw
         with:
           min-score: 70        # 0 = never fail
