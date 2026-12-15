@@ -9,7 +9,7 @@ description = "Score how ready your GitHub repo is to earn stars — and auto-fi
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Omar (vallomar)" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["github", "readme", "open-source", "repository", "audit", "cli", "github-action", "lint", "stars"]
 classifiers = [

@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/vallomar/starworthy/actions/workflows/ci.yml/badge.svg)](https://github.com/vallomar/starworthy/actions/workflows/ci.yml)
 [![starworthy](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/vallomar/starworthy/main/.github/starworthy-badge.json)](https://github.com/vallomar/starworthy)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
@@ -29,7 +29,7 @@ are worth the most points, and **writes the boring files for you**.
 - 🚦 **CI gate** with `--min-score`, so a repo can't slip below your bar
 - 🏷️ **Self-updating badge** (shields.io endpoint) to show off your grade
 - 🔐 **Catches committed secrets** (`.env`, private keys, service-account JSON)
-- 📦 **Zero dependencies.** Pure Python standard library, runs anywhere Python 3.9+ runs.
+- 📦 **Zero dependencies.** Pure Python standard library, runs anywhere Python 3.10+ runs.
 
 ## Table of contents
 
@@ -120,7 +120,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: vallomar/starworthy@v1.0.0
         id: sw
         with:
