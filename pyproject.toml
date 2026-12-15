@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "starworthy"
+version = "1.0.0"
+description = "Score how ready your GitHub repo is to earn stars — and auto-fix what's missing."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Omar (vallomar)" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["github", "readme", "open-source", "repository", "audit", "cli", "github-action", "lint", "stars"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/vallomar/starworthy"
+Issues = "https://github.com/vallomar/starworthy/issues"
+
+[project.scripts]
+starworthy = "starworthy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,50 @@
+name: "starworthy"
+description: "Score how ready your repo is to earn GitHub stars, gate PRs on it, and publish a badge."
+author: "vallomar"
+branding:
+  icon: "star"
+  color: "yellow"
+
+inputs:
+  path:
+    description: "Folder to audit"
+    default: "."
+  min-score:
+    description: "Fail the job if the score is below this number (0 disables)"
+    default: "0"
+  badge:
+    description: "Optional path to write a shields.io endpoint badge JSON"
+    default: ""
+  summary:
+    description: "Write the Markdown report to the job summary"
+    default: "true"
+
+outputs:
+  score:
+    description: "Score from 0 to 100"
+    value: ${{ steps.audit.outputs.score }}
+  grade:
+    description: "Letter grade (S, A, B, C, D)"
+    value: ${{ steps.audit.outputs.grade }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - id: audit
+      shell: bash
+      env:
+        SW_PATH: ${{ inputs.path }}
+        SW_MIN: ${{ inputs.min-score }}
+        SW_BADGE: ${{ inputs.badge }}
+        SW_SUMMARY: ${{ inputs.summary }}
+        PYTHONPATH: ${{ github.action_path }}/src
+      run: |
+        python -m starworthy "$SW_PATH" --format json -o /tmp/starworthy.json
+        python -m starworthy "$SW_PATH" --format md -o /tmp/starworthy.md
+        python -c "import json;d=json.load(open('/tmp/starworthy.json'));print(f\"score={d['score']}\");print(f\"grade={d['grade']}\")" >> "$GITHUB_OUTPUT"
+        if [ "$SW_SUMMARY" = "true" ]; then cat /tmp/starworthy.md >> "$GITHUB_STEP_SUMMARY"; fi
+        if [ -n "$SW_BADGE" ]; then python -m starworthy "$SW_PATH" --badge "$SW_BADGE" > /dev/null; fi
+        python -m starworthy "$SW_PATH" --min-score "$SW_MIN"
